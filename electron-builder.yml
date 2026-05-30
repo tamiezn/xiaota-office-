@@ -1,0 +1,122 @@
+appId: com.xiaota.office
+productName: 小它办公
+copyright: Copyright © 2026 小它
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+
+# ========== macOS 文件关联 ==========
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  category: public.app-category.productivity
+  icon: build/icon.icns
+  fileAssociations:
+    - ext: docx
+      name: Word文档
+      description: Word 文档
+      role: Editor
+      rank: Owner
+      mimeType: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    - ext: xlsx
+      name: Excel表格
+      description: Excel 表格
+      role: Editor
+      rank: Owner
+      mimeType: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    - ext: pptx
+      name: PPT演示
+      description: PPT 演示文稿
+      role: Viewer
+      rank: Owner
+      mimeType: application/vnd.openxmlformats-officedocument.presentationml.presentation
+    - ext: pdf
+      name: PDF文档
+      description: PDF 文档
+      role: Viewer
+      rank: Owner
+      mimeType: application/pdf
+    - ext: txt
+      name: 纯文本
+      description: 文本文件
+      role: Editor
+      rank: Owner
+      mimeType: text/plain
+    - ext: md
+      name: Markdown
+      description: Markdown 文件
+      role: Editor
+      rank: Owner
+      mimeType: text/markdown
+    - ext: csv
+      name: CSV文件
+      description: CSV 表格文件
+      role: Editor
+      rank: Owner
+      mimeType: text/csv
+
+# ========== Windows 文件关联 ==========
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-Setup-${arch}.${ext}
+  icon: build/icon.ico
+  fileAssociations:
+    - ext: docx
+      name: Word文档
+      description: Word 文档
+    - ext: xlsx
+      name: Excel表格
+      description: Excel 表格
+    - ext: pptx
+      name: PPT演示
+      description: PPT 演示文稿
+    - ext: pdf
+      name: PDF文档
+      description: PDF 文档
+    - ext: txt
+      name: 纯文本
+      description: 文本文件
+    - ext: md
+      name: Markdown
+      description: Markdown 文件
+    - ext: csv
+      name: CSV文件
+      description: CSV 表格文件
+
+# ========== Linux 文件关联 ==========
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  category: Office
+  mimeTypes:
+    - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    - application/vnd.openxmlformats-officedocument.presentationml.presentation
+    - application/pdf
+    - text/plain
+    - text/markdown
+    - text/csv
+
+# ========== Windows 安装器配置 ==========
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 小它办公
